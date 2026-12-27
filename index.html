@@ -91,7 +91,13 @@
   </main>
 
   <footer class="footer">
-    <p>完全在本地浏览器运行，文件不会上传到任何服务器</p>
+    <div class="footer-hint">
+      <p class="footer-title">进入 Minecraft 世界后，输入这两条指令获取播放物品</p>
+      <button type="button" class="cmd" data-cmd="/give @s lyrics:play">/give @s lyrics:play</button>
+      <button type="button" class="cmd" data-cmd="/give @s lyrics:stop">/give @s lyrics:stop</button>
+      <p class="footer-tip">点一下指令即可复制</p>
+    </div>
+    <p class="footer-note">完全在本地浏览器运行，文件不会上传到任何服务器</p>
   </footer>
 
   <script type="module" src="app.js"></script>

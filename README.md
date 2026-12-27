@@ -4,35 +4,42 @@
 
 **在浏览器本地把 LRC 歌词 + OGG 歌曲，一键生成 Minecraft 基岩版音乐包（.mcpack）**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![PWA](https://img.shields.io/badge/PWA-可安装-blue)
+![Offline](https://img.shields.io/badge/离线-支持-green)
+![No Dependencies](https://img.shields.io/badge/第三方依赖-零-orange)
+
 手机上打开即可用，可「添加到主屏幕」当 App 使用，支持离线。
+
+**文件全程在本地浏览器处理，不会上传到任何服务器。**
 
 </div>
 
-这是桌面版 [LRC2MC](../lrc2mc) 的网页版。逻辑与桌面版**完全一致**（同样的行为包/资源包内容），但无需安装任何东西，浏览器里本地运行，**文件不会上传到任何服务器**。
+---
 
 ## ✨ 功能
 
 - 📄 解析 LRC 歌词（元数据、时间戳、offset、多时间戳、增强型 LRC，兼容 UTF-8/GBK）
 - 🎵 解析 OGG 时长、校验 Vorbis 编码（Opus 会警告）
-- 🎨 生成与桌面版相同的两个 `.mcpack`（行为包 + 资源包）
+- 🎨 生成两个 `.mcpack`（行为包 + 资源包），内容与桌面版一致
 - 🎮 双物品触发、填充式 Boss 进度条、随机彩色加粗歌词 + 时间 + 进度条
 - 📱 移动端优先界面，PWA 可离线、可安装到主屏幕
 
-## 🚀 使用方式
+## 🚀 部署 / 使用
 
 ### 方式一：部署到 GitHub Pages（推荐，手机上直接用）
 
-1. 把这个 `lrc2mc-web` 文件夹里的所有文件上传到一个 GitHub 仓库（可参考桌面版的发布步骤）。
-2. 仓库 → **Settings** → **Pages** → Source 选 **Deploy from a branch** → 分支选 `main`，目录选 `/ (root)` → Save。
-3. 等 1 分钟后，访问 `https://你的用户名.github.io/仓库名/`。
-4. 手机上用 Chrome 打开这个网址 → 右上角菜单 → **添加到主屏幕**。
+1. 把这个目录里的所有文件上传到一个 GitHub 仓库。
+2. 仓库 → **Settings** → **Pages** → Source 选 **Deploy from a branch** → 分支选 `main`、目录选 `/ (root)` → Save。
+3. 约 1 分钟后，访问 `https://你的用户名.github.io/仓库名/`。
+4. 手机上用 Chrome 打开 → 右上角菜单 → **添加到主屏幕**。
 
 ### 方式二：本地测试
 
-> ⚠️ 注意：不要直接双击 `index.html`（`file://` 协议下 ES 模块会被浏览器拦截）。请用本地服务器：
+> ⚠️ 不要直接双击 `index.html`（`file://` 协议下 ES 模块会被浏览器拦截），请用本地服务器：
 
 ```bash
-# 进入 lrc2mc-web 目录后，任选其一：
+# 进入本目录后任选其一：
 python -m http.server 8000
 # 或 Node：
 npx http-server
@@ -40,13 +47,22 @@ npx http-server
 
 然后浏览器打开 `http://localhost:8000`。
 
-## 📱 使用流程
+## 🎮 游戏内使用（重要）
 
-1. 点「选择 LRC 歌词」和「选择 OGG 歌曲」选择两个文件。
-2. 歌曲名/作者/时长等会自动填充，可手动修改。
-3. 点「生成两个 .mcpack」。
-4. 点下载「行为包」「资源包」两个卡片。
-5. 把两个 `.mcpack` 导入 Minecraft 基岩版，在世界里启用两个包，然后用 `/give @s lyrics:play` 和 `/give @s lyrics:stop` 拿物品播放。
+1. 网页上选好 LRC + OGG → 生成 → 下载两个 `.mcpack`。
+2. 把两个 `.mcpack` 导入 Minecraft 基岩版。
+3. 进入世界，在「**行为包**」和「**资源包**」里都启用。
+4. 进入世界后，在聊天框输入以下两条指令获取播放物品：
+
+```
+/give @s lyrics:play
+/give @s lyrics:stop
+```
+
+| 物品 | 用法 |
+| --- | --- |
+| ♪ 开始播放 | 切到主手一下 → 自动播放（Boss 进度条 + 彩色歌词 + 时间进度条），之后可收起 |
+| ■ 停止播放 | 切到主手一下 → 停止播放 |
 
 ## 📁 目录结构
 
@@ -75,7 +91,11 @@ lrc2mc-web/
 ## 🧪 自检
 
 ```bash
-node test.js      # 生成测试包到 _test_out/
-python verify.py  # 用 zipfile + Pillow 校验产物合法
-node make-icons.js # 重新生成应用图标
+node test.js        # 生成测试包到 _test_out/
+python verify.py    # 用 zipfile + Pillow 校验产物合法
+node make-icons.js  # 重新生成应用图标
 ```
+
+## 桌面版
+
+本项目的桌面 EXE 版（Python + PyInstaller）见 [LRC2MC 桌面版仓库](https://github.com/)（若已发布），两者生成的 `.mcpack` 内容完全一致。

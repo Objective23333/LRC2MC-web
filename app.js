@@ -148,6 +148,27 @@ $("dl-rp").addEventListener("click", () => {
   if (lastResult) download(lastResult.rp.filename, lastResult.rp.data);
 });
 
+// 点击复制 give 指令
+document.querySelectorAll(".cmd").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const cmd = btn.dataset.cmd;
+    try {
+      await navigator.clipboard.writeText(cmd);
+      const old = btn.textContent;
+      btn.textContent = "已复制 ✓";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1200);
+    } catch (e) {
+      // 回退：选中文本，方便手动复制
+      const range = document.createRange();
+      range.selectNodeContents(btn);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  });
+});
+
 // 注册 Service Worker（PWA 离线）
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {

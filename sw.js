@@ -1,4 +1,4 @@
-const CACHE = "lrc2mc-v1";
+const CACHE = "lrc2mc-v2";
 const ASSETS = [
   "./",
   "./index.html",
