@@ -1,0 +1,7 @@
+{
+  "name": "lrc2mc-web",
+  "version": "1.0.0",
+  "description": "LRC2MC 网页版（浏览器本地生成 Minecraft 基岩版音乐包）",
+  "private": true,
+  "type": "module"
+}

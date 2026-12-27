@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1e2438">
+  <meta name="description" content="LRC 歌词 + OGG 歌曲，一键生成 Minecraft 基岩版音乐播放器数据包(.mcpack)">
+  <title>LRC2MC · 音乐包生成器</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-icon">♪</div>
+    <h1>LRC2MC</h1>
+    <p class="subtitle">LRC 歌词 + OGG 歌曲 → Minecraft 基岩版音乐包</p>
+  </header>
+
+  <main class="container">
+    <!-- 选择文件 -->
+    <section class="step">
+      <h2 class="step-title">① 选择文件</h2>
+      <input type="file" id="lrc-input" accept=".lrc,.txt,text/plain" hidden>
+      <input type="file" id="ogg-input" accept=".ogg,audio/ogg" hidden>
+      <div class="file-grid">
+        <button type="button" class="file-card" id="lrc-card">
+          <span class="file-emoji">📄</span>
+          <span class="file-label">选择 LRC 歌词</span>
+          <span class="file-name" id="lrc-name">未选择</span>
+        </button>
+        <button type="button" class="file-card" id="ogg-card">
+          <span class="file-emoji">🎵</span>
+          <span class="file-label">选择 OGG 歌曲</span>
+          <span class="file-name" id="ogg-name">未选择</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 信息 -->
+    <section class="step">
+      <h2 class="step-title">② 歌曲信息（自动填充，可修改）</h2>
+      <div class="field">
+        <label for="title">歌曲名</label>
+        <input type="text" id="title" placeholder="未知歌曲">
+      </div>
+      <div class="field">
+        <label for="artist">作者</label>
+        <input type="text" id="artist" placeholder="未知作者">
+      </div>
+      <div class="field">
+        <label for="duration">歌曲时长（秒）</label>
+        <input type="number" id="duration" placeholder="从 OGG 自动读取" step="0.1" min="0">
+      </div>
+      <div class="field">
+        <label for="packname">包名称</label>
+        <input type="text" id="packname" placeholder="MusicPlayer">
+      </div>
+      <div class="field">
+        <label for="author">包作者</label>
+        <input type="text" id="author" placeholder="lrc2mc">
+      </div>
+    </section>
+
+    <!-- 生成 -->
+    <button type="button" class="generate-btn" id="generate-btn">
+      <span id="generate-text">生成两个 .mcpack</span>
+    </button>
+
+    <!-- 状态 -->
+    <div class="status" id="status" hidden></div>
+
+    <!-- 结果 -->
+    <section class="step" id="result" hidden>
+      <h2 class="step-title">③ 下载结果</h2>
+      <p class="hint">下载后把两个 .mcpack 导入 Minecraft（基岩版），在世界的「行为包」和「资源包」里都启用即可。</p>
+      <div class="result-grid">
+        <button type="button" class="result-card" id="dl-bp">
+          <span class="result-emoji">⚙️</span>
+          <span class="result-label">行为包</span>
+          <span class="result-name" id="bp-filename"></span>
+        </button>
+        <button type="button" class="result-card" id="dl-rp">
+          <span class="result-emoji">🎨</span>
+          <span class="result-label">资源包</span>
+          <span class="result-name" id="rp-filename"></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>完全在本地浏览器运行，文件不会上传到任何服务器</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
