@@ -99,3 +99,8 @@ node make-icons.js  # 重新生成应用图标
 ## 桌面版
 
 本项目的桌面 EXE 版（Python + PyInstaller）见 [LRC2MC 桌面版仓库](https://github.com/Objective23333/LRC2MC)，两者生成的 `.mcpack` 内容完全一致。
+
+---
+## LRC文件获取推荐
+- **LRC歌词文件获取**可去开源仓库下载电脑版EXE程序--->(https://github.com/jitwxs/163MusicLyrics/)
+
